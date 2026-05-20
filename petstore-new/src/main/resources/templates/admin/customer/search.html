@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/templateCRUD}">
+<head><title>Customers</title></head>
+<body>
+<div layout:fragment="content">
+    <h2>Customers</h2>
+    <form th:action="@{/admin/customer/search}" method="get" th:object="${example}" class="form-inline">
+        <input type="text" class="form-control" placeholder="Login" th:field="*{login}"/>
+        <input type="text" class="form-control" placeholder="Last name" th:field="*{lastName}"/>
+        <button type="submit" class="btn btn-default">Search</button>
+        <a th:href="@{/admin/customer/create}" class="btn btn-primary">New</a>
+    </form>
+    <table class="table table-striped">
+        <thead><tr><th>Id</th><th>Login</th><th>First</th><th>Last</th><th>Email</th><th></th></tr></thead>
+        <tbody>
+        <tr th:each="c : ${items}">
+            <td th:text="${c.id}"></td>
+            <td><a th:href="@{/admin/customer/view/{id}(id=${c.id})}" th:text="${c.login}"></a></td>
+            <td th:text="${c.firstName}"></td>
+            <td th:text="${c.lastName}"></td>
+            <td th:text="${c.email}"></td>
+            <td>
+                <form th:action="@{/admin/customer/delete/{id}(id=${c.id})}" method="post" style="display:inline;">
+                    <button type="submit" class="btn btn-xs btn-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

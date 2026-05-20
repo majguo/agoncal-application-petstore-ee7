@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/templateCRUD}">
+<head><title>Products</title></head>
+<body>
+<div layout:fragment="content">
+    <h2>Products</h2>
+    <form th:action="@{/admin/product/search}" method="get" th:object="${example}" class="form-inline">
+        <input type="text" class="form-control" placeholder="Name" th:field="*{name}"/>
+        <button type="submit" class="btn btn-default">Search</button>
+        <a th:href="@{/admin/product/create}" class="btn btn-primary">New</a>
+    </form>
+    <table class="table table-striped">
+        <thead><tr><th>Id</th><th>Name</th><th>Category</th><th></th></tr></thead>
+        <tbody>
+        <tr th:each="p : ${items}">
+            <td th:text="${p.id}"></td>
+            <td><a th:href="@{/admin/product/view/{id}(id=${p.id})}" th:text="${p.name}"></a></td>
+            <td th:text="${p.category != null ? p.category.name : ''}"></td>
+            <td>
+                <form th:action="@{/admin/product/delete/{id}(id=${p.id})}" method="post" style="display:inline;">
+                    <button type="submit" class="btn btn-xs btn-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

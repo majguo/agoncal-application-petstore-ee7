@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/templateCRUD}">
+<head><title>Product</title></head>
+<body>
+<div layout:fragment="content" th:object="${entity}">
+    <h2 th:text="*{name}">Product</h2>
+    <table class="table">
+        <tr><th>Id</th><td th:text="*{id}"></td></tr>
+        <tr><th>Name</th><td th:text="*{name}"></td></tr>
+        <tr><th>Description</th><td th:text="*{description}"></td></tr>
+        <tr><th>Category</th><td th:text="${entity.category != null ? entity.category.name : ''}"></td></tr>
+    </table>
+    <a th:href="@{/admin/product/update/{id}(id=*{id})}" class="btn btn-primary">Edit</a>
+    <a th:href="@{/admin/product/search}" class="btn btn-default">Back</a>
+</div>
+</body>
+</html>

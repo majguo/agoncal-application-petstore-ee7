@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/templateCRUD}">
+<head><title>Customer</title></head>
+<body>
+<div layout:fragment="content">
+    <h2 th:text="${entity.id == null} ? 'New customer' : 'Edit customer'">Customer</h2>
+    <form th:action="${entity.id == null} ? @{/admin/customer/create} : @{/admin/customer/update}"
+          th:object="${entity}" method="post" class="form-horizontal">
+        <input type="hidden" th:field="*{id}"/>
+        <input type="hidden" th:field="*{version}"/>
+        <div class="form-group"><label class="col-md-3 control-label">Login</label>
+            <div class="col-md-6"><input type="text" class="form-control" th:field="*{login}"/></div></div>
+        <div class="form-group"><label class="col-md-3 control-label">Password</label>
+            <div class="col-md-6"><input type="password" class="form-control" th:field="*{password}"/></div></div>
+        <div class="form-group"><label class="col-md-3 control-label">First name</label>
+            <div class="col-md-6"><input type="text" class="form-control" th:field="*{firstName}"/></div></div>
+        <div class="form-group"><label class="col-md-3 control-label">Last name</label>
+            <div class="col-md-6"><input type="text" class="form-control" th:field="*{lastName}"/></div></div>
+        <div class="form-group"><label class="col-md-3 control-label">Email</label>
+            <div class="col-md-6"><input type="email" class="form-control" th:field="*{email}"/></div></div>
+        <div class="form-group"><label class="col-md-3 control-label">Telephone</label>
+            <div class="col-md-6"><input type="text" class="form-control" th:field="*{telephone}"/></div></div>
+        <div class="form-group"><label class="col-md-3 control-label">Date of birth</label>
+            <div class="col-md-6"><input type="date" class="form-control" th:field="*{dateOfBirth}"/></div></div>
+        <fieldset>
+            <legend>Home address</legend>
+            <div class="form-group"><label class="col-md-3 control-label">Street 1</label>
+                <div class="col-md-6"><input type="text" class="form-control" th:field="*{homeAddress.street1}"/></div></div>
+            <div class="form-group"><label class="col-md-3 control-label">Street 2</label>
+                <div class="col-md-6"><input type="text" class="form-control" th:field="*{homeAddress.street2}"/></div></div>
+            <div class="form-group"><label class="col-md-3 control-label">City</label>
+                <div class="col-md-6"><input type="text" class="form-control" th:field="*{homeAddress.city}"/></div></div>
+            <div class="form-group"><label class="col-md-3 control-label">State</label>
+                <div class="col-md-6"><input type="text" class="form-control" th:field="*{homeAddress.state}"/></div></div>
+            <div class="form-group"><label class="col-md-3 control-label">Zipcode</label>
+                <div class="col-md-6"><input type="text" class="form-control" th:field="*{homeAddress.zipcode}"/></div></div>
+            <div class="form-group"><label class="col-md-3 control-label">Country</label>
+                <div class="col-md-6">
+                    <select name="countryId" class="form-control">
+                        <option value="">--</option>
+                        <option th:each="c : ${countries}" th:value="${c.id}" th:text="${c.name}"
+                                th:selected="${entity.homeAddress != null and entity.homeAddress.country != null and entity.homeAddress.country.id == c.id}"></option>
+                    </select>
+                </div></div>
+        </fieldset>
+        <div class="form-group"><div class="col-md-offset-3 col-md-6">
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a th:href="@{/admin/customer/search}" class="btn btn-default">Cancel</a>
+        </div></div>
+    </form>
+</div>
+</body>
+</html>

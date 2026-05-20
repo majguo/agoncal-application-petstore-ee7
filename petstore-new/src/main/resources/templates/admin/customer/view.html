@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/templateCRUD}">
+<head><title>Customer</title></head>
+<body>
+<div layout:fragment="content" th:object="${entity}">
+    <h2 th:text="|*{firstName} *{lastName}|">Customer</h2>
+    <table class="table">
+        <tr><th>Login</th><td th:text="*{login}"></td></tr>
+        <tr><th>First name</th><td th:text="*{firstName}"></td></tr>
+        <tr><th>Last name</th><td th:text="*{lastName}"></td></tr>
+        <tr><th>Email</th><td th:text="*{email}"></td></tr>
+        <tr><th>Telephone</th><td th:text="*{telephone}"></td></tr>
+        <tr><th>Role</th><td th:text="*{role}"></td></tr>
+    </table>
+    <a th:href="@{/admin/customer/update/{id}(id=*{id})}" class="btn btn-primary">Edit</a>
+    <a th:href="@{/admin/customer/search}" class="btn btn-default">Back</a>
+</div>
+</body>
+</html>

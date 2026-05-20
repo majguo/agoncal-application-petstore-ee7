@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/template}">
+<head>
+    <title>Petstore Shopping</title>
+</head>
+<body>
+
+<div layout:fragment="navigation">
+    <div class="col-md-2 well">
+        <ul class="nav nav-list">
+            <li><h3><a th:href="@{/shopping/showproducts(categoryName='Fish')}">Fish</a></h3></li>
+            <li><h3><a th:href="@{/shopping/showproducts(categoryName='Dogs')}">Dogs</a></h3></li>
+            <li><h3><a th:href="@{/shopping/showproducts(categoryName='Reptiles')}">Reptiles</a></h3></li>
+            <li><h3><a th:href="@{/shopping/showproducts(categoryName='Cats')}">Cats</a></h3></li>
+            <li><h3><a th:href="@{/shopping/showproducts(categoryName='Birds')}">Birds</a></h3></li>
+        </ul>
+    </div>
+</div>
+
+</body>
+</html>

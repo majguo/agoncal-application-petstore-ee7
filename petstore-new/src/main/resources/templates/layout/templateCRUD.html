@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/template}">
+<head>
+    <title>Petstore Admin</title>
+</head>
+<body>
+
+<div layout:fragment="navigation">
+    <div class="col-md-2 well">
+        <ul class="nav nav-list">
+            <li><h3><a th:href="@{/admin/category/search}">Category</a></h3></li>
+            <li><h3><a th:href="@{/admin/country/search}">Country</a></h3></li>
+            <li><h3><a th:href="@{/admin/customer/search}">Customer</a></h3></li>
+            <li><h3><a th:href="@{/admin/item/search}">Item</a></h3></li>
+            <li><h3><a th:href="@{/admin/product/search}">Product</a></h3></li>
+            <li><h3><a th:href="@{/admin/purchaseOrder/search}">Order</a></h3></li>
+        </ul>
+    </div>
+</div>
+
+</body>
+</html>

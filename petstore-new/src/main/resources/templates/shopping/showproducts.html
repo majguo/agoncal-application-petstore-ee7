@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/templateShopping}">
+<head><title th:text="${categoryName}">Products</title></head>
+<body>
+<div layout:fragment="content">
+    <h2 th:text="${categoryName}">Products</h2>
+    <table class="table table-striped">
+        <thead><tr><th th:text="#{name}">Name</th><th th:text="#{description}">Description</th></tr></thead>
+        <tbody>
+        <tr th:each="p : ${products}">
+            <td><a th:href="@{/shopping/showitems(productId=${p.id})}" th:text="${p.name}"></a></td>
+            <td th:text="${p.description}"></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(products)}"><td colspan="2" th:text="#{noResult}">No results</td></tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

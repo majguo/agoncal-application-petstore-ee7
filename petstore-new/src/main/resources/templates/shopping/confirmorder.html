@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/templateShopping}">
+<head><title>Confirm order</title></head>
+<body>
+<div layout:fragment="content">
+    <h2 th:text="#{confirmOrder}">Confirm order</h2>
+
+    <h3 th:text="#{customer}">Customer</h3>
+    <p>
+        <span th:text="${customer.firstName}"></span>
+        <span th:text="${customer.lastName}"></span> &mdash;
+        <span th:text="${customer.email}"></span>
+    </p>
+
+    <h3 th:text="#{deliveryAddress}">Delivery address</h3>
+    <p th:if="${customer.homeAddress != null}">
+        <span th:text="${customer.homeAddress.street1}"></span><br/>
+        <span th:text="${customer.homeAddress.city}"></span>,
+        <span th:text="${customer.homeAddress.state}"></span>
+        <span th:text="${customer.homeAddress.zipcode}"></span><br/>
+        <span th:if="${customer.homeAddress.country != null}" th:text="${customer.homeAddress.country.name}"></span>
+    </p>
+
+    <h3 th:text="#{cartItems}">Items</h3>
+    <table class="table">
+        <thead><tr><th th:text="#{name}">Name</th><th th:text="#{quantity}">Qty</th><th th:text="#{unitCost}">Price</th><th th:text="#{subtotal}">Subtotal</th></tr></thead>
+        <tbody>
+        <tr th:each="line : ${cart.items}">
+            <td th:text="${line.item.name}"></td>
+            <td th:text="${line.quantity}"></td>
+            <td th:text="${line.item.unitCost}"></td>
+            <td th:text="${line.subTotal}"></td>
+        </tr>
+        </tbody>
+        <tfoot><tr><th colspan="3" th:text="#{total}">Total</th><th th:text="${cart.total}"></th></tr></tfoot>
+    </table>
+
+    <h3 th:text="#{creditCard}">Credit card</h3>
+    <form th:action="@{/confirmorder}" th:object="${creditCard}" method="post" class="form-horizontal">
+        <div class="form-group">
+            <label class="col-md-3 control-label" th:text="#{creditCardNumber}">Number</label>
+            <div class="col-md-6"><input type="text" class="form-control" th:field="*{creditCardNumber}"/></div>
+        </div>
+        <div class="form-group">
+            <label class="col-md-3 control-label" th:text="#{creditCardType}">Type</label>
+            <div class="col-md-6">
+                <select th:field="*{creditCardType}" class="form-control">
+                    <option th:each="t : ${creditCardTypes}" th:value="${t}" th:text="${t}"></option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-md-3 control-label" th:text="#{creditCardExpDate}">Expiration (MM/YY)</label>
+            <div class="col-md-6"><input type="text" class="form-control" th:field="*{creditCardExpDate}" placeholder="MM/YY"/></div>
+        </div>
+        <div class="form-group">
+            <div class="col-md-offset-3 col-md-6">
+                <button type="submit" class="btn btn-primary" th:text="#{placeOrder}">Place order</button>
+            </div>
+        </div>
+    </form>
+</div>
+</body>
+</html>

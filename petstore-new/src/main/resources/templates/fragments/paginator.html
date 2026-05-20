@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+    Paginator fragment, replaces the JSF /resources/templates/paginator.xhtml. Use as:
+        <div th:replace="~{fragments/paginator :: paginator(${currentPage}, ${pageSize}, ${totalCount}, ${pageItems.size()}, @{/admin/category/search})}"></div>
+
+    Parameters:
+      page         current page (0-based)
+      pageSize     items per page
+      totalCount   total result count
+      currentSize  number of items on this page
+      baseUrl      link target — page number is appended as ?page=N
+-->
+<div th:fragment="paginator(page, pageSize, totalCount, currentSize, baseUrl)"
+     th:if="${totalCount > pageSize}"
+     class="paginator">
+    <a class="btn btn-primary"
+       th:if="${page > 0}"
+       th:href="@{${baseUrl}(page=${page - 1})}">&lt; Previous</a>
+    <span class="paginator-content"
+          th:text="|${page * pageSize + 1} to ${page * pageSize + currentSize} (of ${totalCount})|">1 to 10 (of 100)</span>
+    <a class="btn btn-primary"
+       th:if="${(page + 1) * pageSize lt totalCount}"
+       th:href="@{${baseUrl}(page=${page + 1})}">Next &gt;</a>
+</div>
+</body>
+</html>

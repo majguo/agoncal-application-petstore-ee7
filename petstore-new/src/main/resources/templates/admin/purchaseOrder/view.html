@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/templateCRUD}">
+<head><title>Order</title></head>
+<body>
+<div layout:fragment="content" th:object="${entity}">
+    <h2>Order #<span th:text="*{id}"></span></h2>
+    <table class="table">
+        <tr><th>Date</th><td th:text="*{orderDate}"></td></tr>
+        <tr><th>Customer</th><td th:text="${entity.customer != null ? entity.customer.login : ''}"></td></tr>
+        <tr><th>Total (no VAT)</th><td th:text="*{totalWithoutVat}"></td></tr>
+        <tr><th>VAT rate</th><td th:text="*{vatRate}"></td></tr>
+        <tr><th>VAT</th><td th:text="*{vat}"></td></tr>
+        <tr><th>Total (with VAT)</th><td th:text="*{totalWithVat}"></td></tr>
+        <tr><th>Discount</th><td th:text="*{discount}"></td></tr>
+        <tr><th>Total</th><td th:text="*{total}"></td></tr>
+    </table>
+    <h3>Lines</h3>
+    <table class="table">
+        <thead><tr><th>Item</th><th>Quantity</th></tr></thead>
+        <tbody>
+        <tr th:each="ln : ${entity.orderLines}">
+            <td th:text="${ln.item != null ? ln.item.name : ''}"></td>
+            <td th:text="${ln.quantity}"></td>
+        </tr>
+        </tbody>
+    </table>
+    <a th:href="@{/admin/purchaseOrder/search}" class="btn btn-default">Back</a>
+</div>
+</body>
+</html>

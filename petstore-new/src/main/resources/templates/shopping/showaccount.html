@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/templateShopping}">
+<head><title>My account</title></head>
+<body>
+<div layout:fragment="content">
+    <h2 th:text="#{myAccount}">My account</h2>
+    <table class="table">
+        <tr><th th:text="#{login}">Login</th><td th:text="${customer.login}"></td></tr>
+        <tr><th th:text="#{firstName}">First name</th><td th:text="${customer.firstName}"></td></tr>
+        <tr><th th:text="#{lastName}">Last name</th><td th:text="${customer.lastName}"></td></tr>
+        <tr><th th:text="#{email}">Email</th><td th:text="${customer.email}"></td></tr>
+        <tr><th th:text="#{telephone}">Telephone</th><td th:text="${customer.telephone}"></td></tr>
+        <tr><th th:text="#{dateOfBirth}">Date of birth</th><td th:text="${customer.dateOfBirth}"></td></tr>
+        <tr th:if="${customer.homeAddress != null}"><th th:text="#{homeAddress}">Home address</th>
+            <td>
+                <span th:text="${customer.homeAddress.street1}"></span><br/>
+                <span th:text="${customer.homeAddress.city}"></span>
+                <span th:text="${customer.homeAddress.state}"></span>
+                <span th:text="${customer.homeAddress.zipcode}"></span><br/>
+                <span th:if="${customer.homeAddress.country != null}" th:text="${customer.homeAddress.country.name}"></span>
+            </td>
+        </tr>
+    </table>
+    <a th:href="@{/updateaccount}" class="btn btn-primary" th:text="#{update}">Update</a>
+</div>
+</body>
+</html>

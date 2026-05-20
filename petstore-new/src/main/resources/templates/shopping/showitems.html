@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/templateShopping}">
+<head><title th:text="${product?.name}">Items</title></head>
+<body>
+<div layout:fragment="content">
+    <h2 th:text="${product?.name}">Items</h2>
+    <p th:text="${product?.description}"></p>
+    <table class="table table-striped">
+        <thead><tr><th></th><th th:text="#{name}">Name</th><th th:text="#{description}">Description</th><th th:text="#{unitCost}">Price</th><th></th></tr></thead>
+        <tbody>
+        <tr th:each="it : ${items}">
+            <td><img th:if="${it.imagePath}" th:src="@{${it.imagePath}}" alt="" style="height:48px;"/></td>
+            <td><a th:href="@{/shopping/showitem(itemId=${it.id})}" th:text="${it.name}"></a></td>
+            <td th:text="${it.description}"></td>
+            <td th:text="${it.unitCost}"></td>
+            <td>
+                <form th:action="@{/cart/add}" method="post" style="display:inline;">
+                    <input type="hidden" name="itemId" th:value="${it.id}"/>
+                    <input type="hidden" name="quantity" value="1"/>
+                    <button type="submit" class="btn btn-primary btn-sm" th:text="#{addToCart}">Add</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/templateCRUD}">
+<head><title>Item</title></head>
+<body>
+<div layout:fragment="content">
+    <h2 th:text="${entity.id == null} ? 'New item' : 'Edit item'">Item</h2>
+    <form th:action="${entity.id == null} ? @{/admin/item/create} : @{/admin/item/update}"
+          th:object="${entity}" method="post" class="form-horizontal">
+        <input type="hidden" th:field="*{id}"/>
+        <input type="hidden" th:field="*{version}"/>
+        <div class="form-group"><label class="col-md-3 control-label">Name</label>
+            <div class="col-md-6"><input type="text" class="form-control" th:field="*{name}"/></div></div>
+        <div class="form-group"><label class="col-md-3 control-label">Description</label>
+            <div class="col-md-6"><input type="text" class="form-control" th:field="*{description}"/></div></div>
+        <div class="form-group"><label class="col-md-3 control-label">Image path</label>
+            <div class="col-md-6"><input type="text" class="form-control" th:field="*{imagePath}"/></div></div>
+        <div class="form-group"><label class="col-md-3 control-label">Unit cost</label>
+            <div class="col-md-6"><input type="number" step="0.01" class="form-control" th:field="*{unitCost}"/></div></div>
+        <div class="form-group"><label class="col-md-3 control-label">Product</label>
+            <div class="col-md-6">
+                <select name="productId" class="form-control">
+                    <option value="">--</option>
+                    <option th:each="p : ${products}" th:value="${p.id}" th:text="${p.name}"
+                            th:selected="${entity.product != null and entity.product.id == p.id}"></option>
+                </select>
+            </div></div>
+        <div class="form-group"><div class="col-md-offset-3 col-md-6">
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a th:href="@{/admin/item/search}" class="btn btn-default">Cancel</a>
+        </div></div>
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/templateCRUD}">
+<head><title>Orders</title></head>
+<body>
+<div layout:fragment="content">
+    <h2>Orders</h2>
+    <table class="table table-striped">
+        <thead><tr><th>Id</th><th>Date</th><th>Customer</th><th>Total</th><th></th></tr></thead>
+        <tbody>
+        <tr th:each="o : ${items}">
+            <td th:text="${o.id}"></td>
+            <td th:text="${o.orderDate}"></td>
+            <td th:text="${o.customer != null ? o.customer.login : ''}"></td>
+            <td th:text="${o.total}"></td>
+            <td>
+                <a th:href="@{/admin/purchaseOrder/view/{id}(id=${o.id})}" class="btn btn-xs btn-default">View</a>
+                <form th:action="@{/admin/purchaseOrder/delete/{id}(id=${o.id})}" method="post" style="display:inline;">
+                    <button type="submit" class="btn btn-xs btn-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

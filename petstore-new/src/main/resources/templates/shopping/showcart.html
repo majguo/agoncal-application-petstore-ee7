@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/templateShopping}">
+<head><title>Cart</title></head>
+<body>
+<div layout:fragment="content">
+    <h2 th:text="#{shoppingCart}">Shopping cart</h2>
+
+    <table class="table table-striped">
+        <thead><tr><th th:text="#{name}">Name</th><th th:text="#{quantity}">Qty</th><th th:text="#{unitCost}">Price</th><th th:text="#{subtotal}">Subtotal</th><th></th></tr></thead>
+        <tbody>
+        <tr th:each="line : ${cart.items}">
+            <td th:text="${line.item.name}"></td>
+            <td>
+                <form th:action="@{/cart/update}" method="post" style="display:inline;">
+                    <input type="hidden" name="itemId" th:value="${line.item.id}"/>
+                    <input type="number" name="quantity" th:value="${line.quantity}" min="0" style="width:5em;"/>
+                    <button type="submit" class="btn btn-sm btn-default" th:text="#{update}">Update</button>
+                </form>
+            </td>
+            <td th:text="${line.item.unitCost}"></td>
+            <td th:text="${line.subTotal}"></td>
+            <td>
+                <form th:action="@{/cart/remove}" method="post">
+                    <input type="hidden" name="itemId" th:value="${line.item.id}"/>
+                    <button type="submit" class="btn btn-sm btn-danger" th:text="#{remove}">Remove</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(cart.items)}"><td colspan="5" th:text="#{cartIsEmpty}">Cart is empty</td></tr>
+        </tbody>
+        <tfoot>
+        <tr><th colspan="3" th:text="#{total}">Total</th><th colspan="2" th:text="${cart.total}"></th></tr>
+        </tfoot>
+    </table>
+
+    <form th:action="@{/cart/clear}" method="post" style="display:inline;">
+        <button type="submit" class="btn btn-warning" th:text="#{clearCart}">Clear</button>
+    </form>
+    <a th:href="@{/confirmorder}" class="btn btn-primary" th:if="${not #lists.isEmpty(cart.items)}" th:text="#{checkout}">Checkout</a>
+</div>
+</body>
+</html>

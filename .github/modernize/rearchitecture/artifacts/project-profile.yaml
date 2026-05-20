@@ -1,0 +1,52 @@
+project:
+  scope_path: "."
+  loc: 7795
+  modules: 1
+  languages: [Java, XHTML, JavaScript, CSS]
+  git: true
+  structure:
+    src/main/java/org/agoncal/application/petstore/model: "JPA entities (Product, Category, Item, Customer, PurchaseOrder, Address, CreditCard, Country, OrderLine, UserRole) + Bean Validation constraints"
+    src/main/java/org/agoncal/application/petstore/service: "EJB stateless session beans (Catalog, Customer, PurchaseOrder, Item, Product, Category, Country, Inventory, Shipping, Statistic, OrderLine)"
+    src/main/java/org/agoncal/application/petstore/rest: "JAX-RS REST endpoints (Category, Country, Customer, Item, Product) + RestApplication"
+    src/main/java/org/agoncal/application/petstore/view: "JSF @Named/@SessionScoped/@RequestScoped backing beans for shopping + admin"
+    src/main/java/org/agoncal/application/petstore/security: "JAAS LoginModule, CallbackHandler"
+    src/main/java/org/agoncal/application/petstore/util: "CDI producers (logging, number, db, config), Loggable interceptor, Discount/Vat calculators"
+    src/main/java/org/agoncal/application/petstore/constraints: "Custom Bean Validation constraints (Email, Login, NotEmpty, Price)"
+    src/main/java/org/agoncal/application/petstore/exceptions: "ValidationException"
+    src/main/webapp/shopping: "JSF (xhtml) shopping flow pages: signon, createaccount, showproducts, showitems, showitem, showcart, confirmorder, orderconfirmed, showaccount, updateaccount, searchresult, main"
+    src/main/webapp/admin: "JSF admin CRUD pages for category, country, customer, item, product, purchaseOrder (each with create/search/view)"
+    src/main/webapp/resources/templates: "Facelets templates (template.xhtml, templateCRUD.xhtml, templateShopping.xhtml, paginator.xhtml)"
+    src/main/webapp/WEB-INF: "web.xml, faces-config.xml, beans.xml"
+    src/main/resources/META-INF: "persistence.xml (JPA), other config"
+    src/test/java: "Arquillian + JUnit 4 integration tests"
+  notes: "Java EE 7 Petstore reference application using JSF 2.2 + Facelets + PrimeFaces, CDI, EJB 3.1, JPA 2.1, JAX-RS, JAAS, Bean Validation. WildFly target. ~102 Java files, 35 xhtml views, ~7795 Java LOC."
+
+assessment:
+  change_type: rewrite
+  rationale: |
+    Cross-stack migration: Java EE 7 (JSF+CDI+EJB+JAX-RS+JAAS on WildFly) → Spring Boot 3 + Thymeleaf
+    on embedded Tomcat. JPA entity model is preserved. EJBs become @Service beans, JAX-RS resources
+    become Spring @RestController, JSF backing beans + xhtml views become Spring MVC @Controller +
+    Thymeleaf templates, JAAS becomes Spring Security, CDI producers become @Bean/@Configuration.
+  grouping_needed: false
+  deep_planning: false
+
+progress_sync:
+  run_id: "6465e1a0-cc2e-4f2c-8b3e-7a6e49bd4dec"
+  grouping_mode: "none"
+  execution_mode: "all-at-once"
+  plan_start_time: "2026-05-20T07:22:01Z"
+  plan_completed_time: ""
+  execution_start_time: ""
+  execution_completed_time: ""
+  validation_start_time: ""
+  validation_completed_time: ""
+  total_phases: 4
+  completed_phases: 4
+  total_modules: 1
+  completed_modules: 0
+  total_tasks: 7
+  completed_tasks: 7
+  total_commits: 0
+  build_verified: true
+  test_verified: true

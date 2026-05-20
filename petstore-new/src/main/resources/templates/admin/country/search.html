@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/templateCRUD}">
+<head><title>Countries</title></head>
+<body>
+<div layout:fragment="content">
+    <h2>Countries</h2>
+    <form th:action="@{/admin/country/search}" method="get" th:object="${example}" class="form-inline">
+        <input type="text" class="form-control" placeholder="Name" th:field="*{name}"/>
+        <button type="submit" class="btn btn-default">Search</button>
+        <a th:href="@{/admin/country/create}" class="btn btn-primary">New</a>
+    </form>
+    <table class="table table-striped">
+        <thead><tr><th>Id</th><th>ISO</th><th>Name</th><th></th></tr></thead>
+        <tbody>
+        <tr th:each="c : ${items}">
+            <td th:text="${c.id}"></td>
+            <td th:text="${c.isoCode}"></td>
+            <td><a th:href="@{/admin/country/view/{id}(id=${c.id})}" th:text="${c.name}"></a></td>
+            <td>
+                <form th:action="@{/admin/country/delete/{id}(id=${c.id})}" method="post" style="display:inline;">
+                    <button type="submit" class="btn btn-xs btn-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

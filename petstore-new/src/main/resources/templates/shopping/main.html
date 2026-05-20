@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/templateShopping}">
+<head>
+    <title>YAPS PetStore</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div style="text-align: center; margin-top:50px;">
+        <map name="petstoremap">
+            <area alt="Birds" coords="72,2,280,250" shape="RECT" th:href="@{/shopping/showproducts(categoryName='Birds')}"/>
+            <area alt="Fish" coords="2,180,72,250" shape="RECT" th:href="@{/shopping/showproducts(categoryName='Fish')}"/>
+            <area alt="Dogs" coords="60,250,130,320" shape="RECT" th:href="@{/shopping/showproducts(categoryName='Dogs')}"/>
+            <area alt="Reptiles" coords="140,270,210,340" shape="RECT" th:href="@{/shopping/showproducts(categoryName='Reptiles')}"/>
+            <area alt="Cats" coords="225,240,295,310" shape="RECT" th:href="@{/shopping/showproducts(categoryName='Cats')}"/>
+            <area alt="Birds" coords="280,180,350,250" shape="RECT" th:href="@{/shopping/showproducts(categoryName='Birds')}"/>
+        </map>
+        <img th:src="@{/splash.gif}" border="0" width="350" height="355" usemap="#petstoremap"
+             alt="Welcome to YAPS PetStore"/>
+    </div>
+</div>
+</body>
+</html>

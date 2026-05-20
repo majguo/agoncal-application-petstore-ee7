@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/templateShopping}">
+<head><title th:text="#{signOn}">Sign on</title></head>
+<body>
+<div layout:fragment="content">
+    <h2 th:text="#{signOn}">Sign on</h2>
+
+    <form th:action="@{/login}" method="post" class="form-horizontal">
+        <div class="form-group">
+            <label for="username" class="col-md-3 control-label" th:text="#{login}">Login</label>
+            <div class="col-md-6">
+                <input id="username" name="username" type="text" class="form-control" required="required"/>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="password" class="col-md-3 control-label" th:text="#{password}">Password</label>
+            <div class="col-md-6">
+                <input id="password" name="password" type="password" class="form-control" required="required"/>
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-md-offset-3 col-md-6">
+                <button type="submit" class="btn btn-primary" th:text="#{signOn}">Sign on</button>
+                <a th:href="@{/createaccount}" class="btn btn-default" th:text="#{newCustomer}">New customer</a>
+            </div>
+        </div>
+    </form>
+</div>
+</body>
+</html>
